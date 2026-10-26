@@ -44,3 +44,10 @@ Bespoke, immersive, high-fashion **editorial** website for *Circolo Vizioso di D
 - Social: added Facebook next to Instagram in contact section + footer.
 - Opening hours updated everywhere (IT/EN/DE/FR): closed only on Wednesday.
 - Verified by testing agent: frontend 100%, no bugs.
+
+## Update 2026-07-26 (iteration 7)
+- Evento corrente sostituito: "La Notte Bianca" → **Halloween** (volantino da PDF utente → `/public/events/halloween.jpg`).
+- `/eventi`: stesso layout (poster + card dettagli), nuovi testi in IT/EN/DE/FR. Data: Sabato 31 Ottobre. Menù €30: tagliere salumi/formaggi con gnocco fritto alla zucca; risotto zucca/speck/brie; stinchetto di maiale con verdure e purè; cheesecake zucca e cannella.
+- Homepage: volantino Halloween aggiunto come prima card del carosello eventi (`EVENT_IMAGES`, color:true), 7 card totali.
+- Rimossi asset legacy notte-bianca (jpg/png/pdf).
+- Verificato da testing agent: frontend 100%, nessun bug.
