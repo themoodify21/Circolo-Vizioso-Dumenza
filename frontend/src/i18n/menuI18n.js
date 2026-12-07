@@ -32,6 +32,17 @@ const OVERRIDES = {
   "Con verdure": { en: "With vegetables", de: "Mit Gemüse", fr: "Avec légumes" },
   "Con patatine rustiche": { en: "With rustic fries", de: "Mit rustikalen Pommes", fr: "Avec frites rustiques" },
   Piccante: { en: "Spicy", de: "Scharf", fr: "Piquant" },
+  "Accompagnati da frittelle alle alghe": { en: "Served with seaweed fritters", de: "Serviert mit Algenfrittern", fr: "Accompagnés de beignets aux algues" },
+  "Fonduta di formaggio e funghi porcini": { en: "Cheese fondue and porcini mushrooms", de: "Käsefondue und Steinpilze", fr: "Fondue de fromage et cèpes" },
+  "Pecorino fuso e miele": { en: "Melted pecorino and honey", de: "Geschmolzener Pecorino und Honig", fr: "Pecorino fondu et miel" },
+  "Marmellata ai frutti di bosco": { en: "Wild berry jam", de: "Waldbeerenmarmelade", fr: "Confiture de fruits rouges" },
+  "Salsiccia e fonduta di Brie": { en: "Sausage and Brie fondue", de: "Wurst und Brie-Fondue", fr: "Saucisse et fondue de brie" },
+  "Crema di Taleggio e speck": { en: "Taleggio cream and speck", de: "Taleggio-Creme und Speck", fr: "Crème de Taleggio et speck" },
+  "Burro, salvia e pancetta croccante": { en: "Butter, sage and crispy pancetta", de: "Butter, Salbei und knusprige Pancetta", fr: "Beurre, sauge et pancetta croustillante" },
+  "Gamberoni e scorza di lime": { en: "King prawns and lime zest", de: "Riesengarnelen und Limettenschale", fr: "Gambas et zeste de citron vert" },
+  "Accompagnata da insalata di finocchi": { en: "Served with fennel salad", de: "Serviert mit Fenchelsalat", fr: "Accompagnée d'une salade de fenouil" },
+  "Olio EVO e sale nero": { en: "Extra-virgin olive oil and black salt", de: "Natives Olivenöl extra und schwarzes Salz", fr: "Huile d'olive extra vierge et sel noir" },
+  "Ingredienti a scelta": { en: "Toppings of your choice", de: "Zutaten nach Wahl", fr: "Ingrédients au choix" },
 };
 
 // Ingredient glossary. Multi-word phrases first (order matters).

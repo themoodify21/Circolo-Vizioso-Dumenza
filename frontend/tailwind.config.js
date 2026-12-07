@@ -8,7 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        mattone: '#8E3721',
+        mattone: '#A21313',
         terracotta: '#A21313',
         crema: '#F6F1E8',
         beige: '#E8D9C3',
