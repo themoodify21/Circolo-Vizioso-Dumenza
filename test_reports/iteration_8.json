@@ -1,0 +1,22 @@
+{
+  "summary": "Iteration 8 — Frontend-only regression after 4 editorial changes (color #A21313, remove Halloween poster, Orari delle Festività on /eventi, Winter Menu 2026/2027). All 9 requested checks pass: homepage carousel has exactly 6 dots (cardstack-dot-0..5) with no Halloween/pumpkin poster; PRENOTA bg = rgb(162,19,19); no occurrences of legacy rgb(168,74,45) or rgb(142,55,33) on the page; /eventi displays 'Orari delle Festività' with correct IT/EN/DE/FR titles + full list of 24/25 Dec and 1 Jan times (via selettore language-switcher-button → lang-option-*); Menu tabs cucina/pizza/vini match the new winter PDF (all expected dishes/prices present, all removed summer dishes and 'Trilly'/'Mortazza'/'Nutella' absent, STAFF tag preserved); EN descriptions include the three key overrides ('Served with seaweed fritters', 'Cheese fondue and porcini mushrooms', 'Choose your favourite pizza, calzone style'); CTA 'VEDI GLI EVENTI' → /eventi and 'TORNA ALLA HOME' both navigate correctly. No console errors (only a PostHog bot-filter warning which is expected in automation).",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/test_reports/iteration_8.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "tailwind.config.js: both 'mattone' and 'terracotta' tokens now point to the same #A21313. If future editorial reverts split the two shades, keeping them as separate tokens is good; otherwise consider collapsing to a single 'rosso' token to avoid confusion.",
+    "menu.js: 'Chardonnay Doc' — DOC should be uppercase for consistency with other wines (e.g. 'Nero d'Avola Sicilia DOC'). Minor copy fix."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a", "frontend": "100%" },
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All 4 editorial changes verified via playwright on the public preview URL. Menu is a section on '/' (id='menu'), not a separate route — scroll into view before clicking menu-tab-* testids. Language switcher is global; after switching, the Menu Section re-renders translated descriptions via menuI18n.js OVERRIDES map. 'Dicembre 2026 – Gennaio 2027' is rendered in uppercase via CSS, so case-sensitive substring assertions on the exact cased form will fail — use lowercase/regex or compare on actual rendered text.",
+  "rca of the issue": "n/a — no regressions found."
+}

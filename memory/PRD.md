@@ -55,3 +55,10 @@ Bespoke, immersive, high-fashion **editorial** website for *Circolo Vizioso di D
 ## Update 2026-12-07 (iteration 8)
 - Colore "rame" aggiornato su richiesta utente: token `terracotta` da #A84A2D a **#A21313** (tailwind.config.js + hardcoded in Cursor.jsx e Contatti.jsx). Si propaga a tutti gli accenti: pulsante PRENOTA, tab menu attivi, hover, glow Eventi. Mattone #8E3721 invariato per gli sfondi.
 - Verificato visivamente via screenshot (homepage, menu, eventi).
+
+## Update 2026-12-07 (iteration 8)
+- **Colore rame unificato**: sia `mattone` (#8E3721) sia `terracotta` (#A84A2D) → **#A21313** su richiesta utente (tailwind.config.js, index.css, index.html theme-color, Cursor.jsx). Tutto il rosso del sito è ora #A21313.
+- **Carosello homepage**: rimossa la card locandina Halloween (tornate le 6 foto originali).
+- **Locandina /eventi**: sostituita con "Orari delle Festività" (da PDF utente → `/public/events/festivita.jpg`). Contenuto: 24 dic 10:30–20:00 apericena buffet; 25 dic 17:00–00:30; 1 gen chiuso. Traduzioni IT/EN/DE/FR. Layout invariato. Eliminato halloween.jpg.
+- **Menu Invernale 2026/2027** (da PDF utente, 6 pagine verificate visivamente per i prezzi): nuovi antipasti/primi/secondi/contorni/dolci; Le Speciali con pizze STAFF + Il Pizzone €22 (rimossa Trilly); calzoni con "a scelta" €10; focacce nuove (Double crazy, La leggera; rimosse Mortazza e Nutella); Chardonnay Doc in carta vini. Asterischi (*) solo sui piatti cucina come da PDF. Nuove traduzioni descrizioni in menuI18n.js.
+- Verificato da testing agent: frontend 100%, nessun bug.
