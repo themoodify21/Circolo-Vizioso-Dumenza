@@ -9,7 +9,7 @@ module.exports = {
     extend: {
       colors: {
         mattone: '#8E3721',
-        terracotta: '#A84A2D',
+        terracotta: '#A21313',
         crema: '#F6F1E8',
         beige: '#E8D9C3',
         marrone: '#2F211A',

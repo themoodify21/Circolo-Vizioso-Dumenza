@@ -37,7 +37,7 @@ export default function Cursor() {
           animate={{ scale: hovering ? 2.4 : 1, opacity: hovering ? 0.9 : 0.55 }}
           transition={{ type: "spring", stiffness: 200, damping: 20 }}
           className="-translate-x-1/2 -translate-y-1/2 h-8 w-8 rounded-full border border-mattone"
-          style={{ borderColor: hovering ? "#A84A2D" : "#8E3721" }}
+          style={{ borderColor: hovering ? "#A21313" : "#8E3721" }}
         />
       </motion.div>
       <motion.div style={{ x: dotX, y: dotY }} className="absolute top-0 left-0">

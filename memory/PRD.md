@@ -51,3 +51,7 @@ Bespoke, immersive, high-fashion **editorial** website for *Circolo Vizioso di D
 - Homepage: volantino Halloween aggiunto come prima card del carosello eventi (`EVENT_IMAGES`, color:true), 7 card totali.
 - Rimossi asset legacy notte-bianca (jpg/png/pdf).
 - Verificato da testing agent: frontend 100%, nessun bug.
+
+## Update 2026-12-07 (iteration 8)
+- Colore "rame" aggiornato su richiesta utente: token `terracotta` da #A84A2D a **#A21313** (tailwind.config.js + hardcoded in Cursor.jsx e Contatti.jsx). Si propaga a tutti gli accenti: pulsante PRENOTA, tab menu attivi, hover, glow Eventi. Mattone #8E3721 invariato per gli sfondi.
+- Verificato visivamente via screenshot (homepage, menu, eventi).

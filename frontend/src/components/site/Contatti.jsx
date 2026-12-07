@@ -194,7 +194,7 @@ export default function Contatti() {
           outline: none;
           transition: border-color 0.3s ease;
         }
-        .cv-input:focus { border-color: #A84A2D; }
+        .cv-input:focus { border-color: #A21313; }
         .cv-input::placeholder { color: rgba(246,241,232,0.4); }
         .cv-input::-webkit-calendar-picker-indicator { filter: invert(0.8); }
       `}</style>
