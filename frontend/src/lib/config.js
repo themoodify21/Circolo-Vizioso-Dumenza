@@ -73,4 +73,9 @@ export const IMAGES = {
     "https://images.unsplash.com/photo-1553819282-f334e59ec713?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
   acousticGuitar:
     "https://images.unsplash.com/photo-1621574277467-b3a8dce857f9?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  // Uploaded flyers (public asset URLs).
+  ayceFlyer:
+    "https://customer-assets-cm19k8pv.emergentagent.net/job_alpine-heritage-1/artifacts/d9a609a18a59340d_264b8981-d408-4aae-8929-a5fbc5836e3b.jpeg",
+  monthMenuFlyer:
+    "https://customer-assets-cm19k8pv.emergentagent.net/job_alpine-heritage-1/artifacts/03c873f6b7c5c1f5_28ea81b4-f44a-4197-834d-8477e8e24b0f.jpeg",
 };

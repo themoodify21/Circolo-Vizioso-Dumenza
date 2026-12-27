@@ -45,6 +45,22 @@ const OVERRIDES = {
   "Ingredienti a scelta": { en: "Toppings of your choice", de: "Zutaten nach Wahl", fr: "Ingrédients au choix" },
 };
 
+// Menu-section UI strings (tab-adjacent flyer captions).
+export const MENU_UI = {
+  zoomHint: {
+    it: "Tocca per ingrandire",
+    en: "Tap to enlarge",
+    de: "Tippen zum Vergrößern",
+    fr: "Toucher pour agrandir",
+  },
+  ayce: {
+    it: "All you can eat pizza · Ogni domenica 18:00 – 21:00 · €25 a persona",
+    en: "All-you-can-eat pizza · Every Sunday 6:00 – 9:00 pm · €25 per person",
+    de: "All-you-can-eat Pizza · Jeden Sonntag 18:00 – 21:00 Uhr · €25 pro Person",
+    fr: "Pizza à volonté · Tous les dimanches 18h00 – 21h00 · 25€ par personne",
+  },
+};
+
 // Ingredient glossary. Multi-word phrases first (order matters).
 const PHRASES = [
   ["glassa di aceto balsamico", { en: "balsamic vinegar glaze", de: "Balsamico-Glasur", fr: "glaçage au vinaigre balsamique" }],

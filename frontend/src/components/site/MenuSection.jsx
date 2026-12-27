@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Package } from "lucide-react";
+import { Package, X, ZoomIn } from "lucide-react";
 import { useLang } from "../../i18n/LanguageContext";
-import { cucina, pizza, vini } from "../../data/menu";
+import { pizza, vini } from "../../data/menu";
 import { IMAGES } from "../../lib/config";
 import { Reveal, MaskLines } from "./Reveal";
-import { SECTION_LABELS, translateDesc } from "../../i18n/menuI18n";
+import { SECTION_LABELS, MENU_UI, translateDesc } from "../../i18n/menuI18n";
 
-const DATASETS = { cucina, pizza, vini };
+const DATASETS = { pizza, vini };
 
 function FoodRow({ it, lang }) {
   return (
@@ -44,7 +44,9 @@ export default function MenuSection() {
   const { t, lang } = useLang();
   const m = t.menu;
   const [tab, setTab] = useState("cucina");
+  const [zoom, setZoom] = useState(null);
   const data = DATASETS[tab];
+  const ui = (k) => (MENU_UI[k] && (MENU_UI[k][lang] || MENU_UI[k].it)) || "";
 
   return (
     <section id="menu" className="relative overflow-hidden bg-crema py-24 sm:py-32" data-testid="menu-section">
@@ -63,6 +65,28 @@ export default function MenuSection() {
             <p className="max-w-sm text-base font-light leading-relaxed text-nero/75">{m.intro}</p>
           </Reveal>
         </div>
+
+        {/* recurring all-you-can-eat pizza flyer (click to enlarge) */}
+        <Reveal delay={0.1} className="mt-12">
+          <button
+            onClick={() => setZoom(IMAGES.ayceFlyer)}
+            data-testid="ayce-flyer"
+            className="group flex w-full max-w-xl items-center gap-5 overflow-hidden rounded-sm border border-beige bg-crema text-left shadow-[0_18px_40px_-22px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <img
+              src={IMAGES.ayceFlyer}
+              alt="All you can eat pizza"
+              className="h-24 w-20 flex-shrink-0 object-cover object-top sm:h-28 sm:w-24"
+            />
+            <div className="flex-1 py-4 pr-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">{ui("ayce")}</p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-nero/50">
+                <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.6} />
+                {ui("zoomHint")}
+              </p>
+            </div>
+          </button>
+        </Reveal>
 
         {/* tabs */}
         <div className="mt-14 flex flex-wrap gap-3" data-testid="menu-tabs">
@@ -98,37 +122,60 @@ export default function MenuSection() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            {tab === "pizza" && (
-              <div className="mb-10 overflow-hidden rounded-sm">
-                <img src={IMAGES.pizzaMargherita} alt="" className="h-56 w-full object-cover sm:h-72" />
+            {tab === "cucina" ? (
+              /* Menù del mese: flyer image, click to enlarge */
+              <div className="flex justify-center">
+                <button
+                  onClick={() => setZoom(IMAGES.monthMenuFlyer)}
+                  data-testid="month-menu-flyer"
+                  className="group relative overflow-hidden rounded-sm shadow-[0_30px_60px_-25px_rgba(0,0,0,0.45)]"
+                >
+                  <img
+                    src={IMAGES.monthMenuFlyer}
+                    alt={m.tabs.cucina}
+                    className="max-h-[72vh] w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-nero/70 px-3 py-1.5 text-[0.65rem] uppercase tracking-widest text-crema">
+                    <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.6} />
+                    {ui("zoomHint")}
+                  </span>
+                </button>
               </div>
-            )}
-            <div className="columns-1 gap-14 md:columns-2 [&>*]:break-inside-avoid">
-              {data.map((group) => (
-                <div key={group.section} className="mb-12">
-                  <div className="mb-3 flex items-center gap-4">
-                    <h3 className="font-serif text-2xl italic text-mattone sm:text-3xl">
-                      {(SECTION_LABELS[group.section] && SECTION_LABELS[group.section][lang]) || group.section}
-                    </h3>
-                    <span className="h-px flex-1 bg-beige" />
-                    {group.wine && (
-                      <span className="text-[0.65rem] uppercase tracking-widest text-nero/40">
-                        {m.bottle} / {m.glass}
-                      </span>
-                    )}
+            ) : (
+              <>
+                {tab === "pizza" && (
+                  <div className="mb-10 overflow-hidden rounded-sm">
+                    <img src={IMAGES.pizzaMargherita} alt="" className="h-56 w-full object-cover sm:h-72" />
                   </div>
-                  <div className="divide-y divide-beige/60">
-                    {group.items.map((it, i) =>
-                      group.wine ? (
-                        <WineRow key={i} it={it} bottle={m.bottle} glass={m.glass} />
-                      ) : (
-                        <FoodRow key={i} it={it} lang={lang} />
-                      )
-                    )}
-                  </div>
+                )}
+                <div className="columns-1 gap-14 md:columns-2 [&>*]:break-inside-avoid">
+                  {data.map((group) => (
+                    <div key={group.section} className="mb-12">
+                      <div className="mb-3 flex items-center gap-4">
+                        <h3 className="font-serif text-2xl italic text-mattone sm:text-3xl">
+                          {(SECTION_LABELS[group.section] && SECTION_LABELS[group.section][lang]) || group.section}
+                        </h3>
+                        <span className="h-px flex-1 bg-beige" />
+                        {group.wine && (
+                          <span className="text-[0.65rem] uppercase tracking-widest text-nero/40">
+                            {m.bottle} / {m.glass}
+                          </span>
+                        )}
+                      </div>
+                      <div className="divide-y divide-beige/60">
+                        {group.items.map((it, i) =>
+                          group.wine ? (
+                            <WineRow key={i} it={it} bottle={m.bottle} glass={m.glass} />
+                          ) : (
+                            <FoodRow key={i} it={it} lang={lang} />
+                          )
+                        )}
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            )}
           </motion.div>
         </AnimatePresence>
 
@@ -136,6 +183,39 @@ export default function MenuSection() {
           {m.allergenNote}
         </p>
       </div>
+
+      {/* flyer lightbox */}
+      <AnimatePresence>
+        {zoom && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[9996] flex items-center justify-center bg-nero/95 p-6 backdrop-blur-sm"
+            onClick={() => setZoom(null)}
+            data-testid="menu-lightbox"
+          >
+            <button
+              className="absolute right-6 top-6 text-crema hover:text-terracotta"
+              onClick={() => setZoom(null)}
+              data-testid="menu-lightbox-close"
+              aria-label="Close"
+            >
+              <X className="h-7 w-7" strokeWidth={1.4} />
+            </button>
+            <motion.img
+              key={zoom}
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              src={zoom}
+              alt=""
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] max-w-full rounded-sm object-contain"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
