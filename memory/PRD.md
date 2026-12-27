@@ -62,3 +62,10 @@ Bespoke, immersive, high-fashion **editorial** website for *Circolo Vizioso di D
 - **Locandina /eventi**: sostituita con "Orari delle Festività" (da PDF utente → `/public/events/festivita.jpg`). Contenuto: 24 dic 10:30–20:00 apericena buffet; 25 dic 17:00–00:30; 1 gen chiuso. Traduzioni IT/EN/DE/FR. Layout invariato. Eliminato halloween.jpg.
 - **Menu Invernale 2026/2027** (da PDF utente, 6 pagine verificate visivamente per i prezzi): nuovi antipasti/primi/secondi/contorni/dolci; Le Speciali con pizze STAFF + Il Pizzone €22 (rimossa Trilly); calzoni con "a scelta" €10; focacce nuove (Double crazy, La leggera; rimosse Mortazza e Nutella); Chardonnay Doc in carta vini. Asterischi (*) solo sui piatti cucina come da PDF. Nuove traduzioni descrizioni in menuI18n.js.
 - Verificato da testing agent: frontend 100%, nessun bug.
+
+## Update 2026-12-27 (iteration 9)
+- **/eventi → Menù di Capodanno**: flyer nero/oro (asset pubblico .webp) + card in 4 lingue. 31 dicembre 2026, €60/persona, 7 portate (aperitivo pane guttiau → cotechino e lenticchie di mezzanotte), menù bambini €18, prenotazione obbligatoria.
+- **Sezione Menu homepage**: banner ricorrente **All You Can Eat pizza** (ogni domenica 18:00–21:00, €25) con miniatura flyer, da NON rimuovere finché l'utente non lo chiede.
+- **Tab "Cucina" → "Menù del mese"** (IT/EN/DE/FR): ora mostra l'immagine del Menù del mese (primi+secondi) al posto della lista invernale. Pizza e Carta dei Vini invariati. NOTA: i dati invernali cucina restano in data/menu.js ma non renderizzati (scelta utente).
+- **Lightbox condiviso** in MenuSection: entrambi i flyer cliccabili → ingrandimento a schermo intero (chiusura X o click fuori). Didascalie zoom/AYCE tradotte (MENU_UI in menuI18n.js).
+- Verificato da testing agent: frontend 100%, desktop + mobile, nessun bug.

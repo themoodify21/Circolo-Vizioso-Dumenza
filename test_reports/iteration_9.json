@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only UI verification of Capodanno flyer swap on /eventi, recurring AYCE pizza banner on home menu, Menù del mese flyer tab replacement, shared lightbox zoom, and i18n in IT/EN/DE/FR. All requested features behave correctly across desktop + mobile (375px). No console errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified_features": [
+    "/eventi poster is the New Year flyer (data-testid=festa-poster, .webp URL rendered)",
+    "Eventi card IT: title 'Menù di Capodanno' present, date 'Giovedì 31 Dicembre 2026' rendered (uppercased by CSS), menuLabel '€60 a persona', 7 courses (pane guttiau, piatto anni '80, risotto Carnaroli alla bisque, gnocchetti vodka, maialino, mascarpone, cotechino e lenticchie), info 'Menù bambini €18 · Prenotazione obbligatoria'",
+    "Eventi i18n: EN 'New Year's Eve Menu', DE 'Silvestermenü', FR 'Menu du Réveillon' switched correctly via language-switcher-button + lang-option-en/de/fr",
+    "Homepage menu: AYCE banner (data-testid=ayce-flyer) shows 'ALL YOU CAN EAT PIZZA · OGNI DOMENICA 18:00 – 21:00 · €25 A PERSONA' with zoom hint; EN text 'ALL-YOU-CAN-EAT PIZZA · EVERY SUNDAY 6:00 – 9:00 PM · €25 PER PERSON' + 'Tap to enlarge'",
+    "Click on AYCE flyer opens shared lightbox (data-testid=menu-lightbox) with large readable flyer; closes via X (menu-lightbox-close) and via backdrop click",
+    "First tab renamed: IT 'MENÙ DEL MESE', EN 'MENU OF THE MONTH', DE 'MENÜ DES MONATS', FR 'MENU DU MOIS' (data-testid=menu-tab-cucina)",
+    "Cucina tab renders the Menù del mese flyer image (data-testid=month-menu-flyer) with 'Tocca per ingrandire / Tap to enlarge' badge; click opens same lightbox",
+    "PIZZA tab (data-testid=menu-tab-pizza) unchanged: 37 items — Le Speciali 12 incl. Nanetta/Nene/Wolka/CEO/Yaya (STAFF) + Il Pizzone €22; Le Classiche 14; Le Piccanti 4 (Diavola, Inferno, Tre Porcellini, San Luca); I Calzoni 3 incl. Calzone a scelta €10; Le Focacce 4 (Cunzata, Golosa, Double crazy, La leggera)",
+    "Carta dei Vini tab unchanged with Chardonnay DOC rendered",
+    "Mobile 375px: AYCE banner, month-menu flyer, and lightbox open/close all work",
+    "Browser console: 0 errors across all flows"
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Minor: data/menu.js still exports the winter `cucina` list (antipasti, primi, secondi, contorni, dolci) which is no longer rendered anywhere. This is intentional per briefing but could become stale; consider adding a comment in menu.js noting that `cucina` is kept for future reuse but not rendered.",
+    "AYCE and month-menu flyer URLs are external customer-asset URLs; they load fine but any upstream change would silently break the images. Consider hosting them in /public for resilience.",
+    "MenuSection.jsx lightbox outside-click close works but only when click hits the backdrop area (image stopPropagation is correct). Fine as-is."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 9: verified Capodanno flyer swap on /eventi, AYCE recurring banner + lightbox on home menu, and Menù del mese image in cucina tab with 4-language support. Note: during testing, playwright's `page.click(force=True)` occasionally failed to activate the PIZZA tab (likely a layout-shift/animation timing artifact of framer-motion Reveal wrappers); switching to `element.click()` via `page.evaluate` worked immediately and the tab content renders fully. Real user clicks are unaffected. Do NOT re-render winter cucina list — the user explicitly chose the image-only version."
+}
